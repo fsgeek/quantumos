@@ -930,6 +930,142 @@ entry — see note.*
 
 ## Open (UNREAD)
 
+### arXiv 2611.32484 — Quantum Switches Under Congestion: Stabilization, Scheduling, and Performance
+*Vecino-Peñas, Fernández-Veiga, Fernández-Vilas, Díaz-Redondo. Submitted 2026-11-24.*
+- **status:** UNREAD
+- **touches:** possibly fence, possibly Q1, possibly Q5, possibly Q6
+- **would change:** The abstract studies "Quantum Switch Networks" built from
+  both memory-equipped and all-optical switches, analyzing queue-length
+  dynamics under the classical MaxWeight scheduling policy via a fluid-queue
+  approximation, and adds a "discard" term that stabilizes any scheduling
+  policy, validated on BCube/Fat-Tree quantum-datacenter topologies. If
+  "memory-equipped" means qubits held pending a Bell-state measurement that
+  must be discarded on a decoherence/expiry clock, the discard policy would
+  be a cause-tagged terminal over a perishable, queued, admitted good — a
+  new fence candidate alongside Arqon and the Beauchamp architecture already
+  in Discharged — and the memory-equipped/all-optical split would bear on
+  Q5 (links-per-module) and Q6 (whether discarding rations something). If
+  instead "quantum switch" here is a purely classical queueing abstraction
+  over a photonic circuit-switch topology with no modeled decoherence, none
+  of this survives and it is a scheduling-theory foil in the shape of prior
+  rejected classical-switch candidates. The abstract cannot settle which.
+- **mapping note:** all four mappings are inferential from vocabulary, not
+  asserted claims; none is stated outright in the abstract. Whoever pays
+  this debt should read the system model first to pin down the physical
+  referent of "request" and "discard" before trusting any of the four
+  mappings.
+
+### arXiv 2611.31193 — Schism: Reconfigurable Scale-Up Domains for Distributed Quantum Computing
+*Alexander, Rao, Vyas, Addanki. Submitted 2026-11-23.*
+- **status:** UNREAD
+- **touches:** Q1, Q5 — and possibly Q6
+- **backlog note:** submitted at the boundary of PR #14's stated window
+  (2026-11-17 through 2026-11-23) but absent from that PR's checked-candidate
+  list — likely announced too late on 2026-11-23 for that run to see it.
+  Caught by this sweep via a direct arXiv search rather than left stranded;
+  not re-litigating any other part of PR #14's window.
+- **would change:** Schism lets top-of-rack switches reconfigure which QPUs
+  share pooled Bell-state-measurement devices at aggregation switches, and
+  states as an explicit design principle that "a grouping pays off only if
+  its savings outweigh the delay of reconfiguring to it" — Q1's
+  reconfiguration-cadence-vs-benefit tradeoff, stated as a design axiom
+  rather than inferred. The optimizer chooses grouping and reconfiguration
+  timing "between or within circuit phases," a concrete reconfiguration-
+  granularity datum for Q5. If the full paper reports measured (not merely
+  simulated) reconfiguration-delay distributions feeding this tradeoff, it
+  could give Q1 a first real number; as abstracted this is evaluated in
+  SeQUeNCe simulation with trapped-ion parameters (32 QPUs), not on real
+  switch hardware, so the "savings vs delay" tradeoff is simulated, and that
+  caveat must be checked on the full read, not assumed away. *Possibly* Q6:
+  pooling BSM devices to avoid rack overload is adjacent to whether
+  reconfiguration consumes a rationed resource, but no budget figure is
+  named.
+- **mapping note:** the abstract names no custody mechanism for what, if
+  anything, is held across a reconfiguration event — fence not mapped, on
+  the abstract's own silence.
+
+### arXiv 2611.34955 — What Is Reconfiguration Delay, Really? An End-to-End View of Photonic Switching
+*Rao, Addanki. Submitted 2026-07-31; arXiv id 2611.34955 (same lab as the
+Schism entry above). Submission timestamp confirmed via the export.arxiv.org
+Atom API (published 2026-07-31T18:41:51Z) against an arXiv id that implies
+November processing — a moderation/announcement delay, not a typo. This
+paper therefore only became visible to sweeps now, under a 2611.* id,
+despite predating every prior sweep window; it is a genuine backlog item,
+not a re-litigation of any covered window.*
+- **status:** UNREAD
+- **touches:** Q1
+- **would change:** Q1's scope caveat already says hardware can at best
+  supply "the distribution of constituent service times" rather than one
+  cadence number. This paper's thesis is exactly that decomposition: it
+  argues reconfiguration delay is usually modeled as a single device
+  constant (rated optical switching time) and measures the end-to-end
+  critical path instead — host-to-controller communication, controller
+  processing, electrical signaling, optical switching — finding that
+  optical switching itself is "only a small fraction" of total latency. If
+  the full paper reports per-component distributions (not just means) on
+  real hardware, it could supply Q1's quantile threshold with a first real
+  multi-component number in place of our simulator's invented figure, and
+  would show that a switch's spec-sheet reconfiguration time is the wrong
+  quantity for the OS to carry — most of the latency would live in
+  host/controller/signaling layers the spec sheet doesn't cover.
+- **mapping note:** a classical photonic-switching systems paper with no
+  quantum/entanglement content in the abstract — read as a component-
+  latency-breakdown methodology applicable to the same switch fabrics Q1
+  asks about, not as a quantum-specific result. No fence or other Q
+  mapping.
+
+---
+
+*Sweep of 2026-11-30 (this run). **Window:** submissions/revisions 2026-11-24
+through 2026-11-30 (the day after PR #14's stated window ends, through
+today). PR #14 (2026-11-23) remains open and unmerged, along with PRs #7-#13
+(2026-09-21 through 2026-11-16); this run does not re-litigate any of those
+windows. All arXiv ids newly queued or rejected across those eight open PRs
+were reviewed from their branch diffs before this sweep ran, to avoid
+duplication; none overlap the three entries above. The maintainer's flagged
+merge-path issue (noted in PR #14) still appears unresolved — reported
+again, not fixed here. **Two items above are backlog catches, not window
+hits:** arXiv 2611.31193 fell on PR #14's own window boundary but was absent
+from that PR's checked list; arXiv 2611.34955 is a 2026-07-31 submission
+that only now carries a visible arXiv id, predating every prior sweep.
+Both are flagged per the protocol's spirit (reading debt recovered, not
+lost) rather than silently dropped for being chronologically inconvenient.
+**Access notes:** `arxiv.org/list/<category>/recent` and
+`arxiv.org/search/?searchtype=all&query=...` worked reliably via direct
+fetch for quant-ph (recent listing plus per-question keyword queries),
+cs.NI (full scan, 50 entries, low volume), and cs.OS (full scan, 17 entries,
+low volume, zero quantum-networking content); physics.optics was scanned
+partially with nothing new relevant found. `export.arxiv.org`'s Atom API
+was used selectively to confirm exact submission dates/ids against
+HTML-page paraphrases, which is prudent practice going forward since an
+HTML fetch's paraphrase of a listing page has previously garbled dates and
+ID-to-title mappings. PDF full-text extraction did not work (opaque
+FlateDecode streams); triage here is abstract-only, as the protocol
+intends for a sweep. **Candidates checked and rejected as non-hits:** arXiv
+2611.37015 ("Heralded ion-atom entanglement in a hybrid quantum network")
+reports a 4 m hybrid-node heralded-entanglement demonstration with fidelity
+above the classical bound but no latency, drift, wear, or scheduling data —
+too thin for any threshold. arXiv 2611.37562 ("Distribution of entangled
+photons from an AlGaAs Bragg-reflection waveguide... over an actively
+stabilized 28 km urban telecom fiber link") reports fidelity/purity
+preserved over a stabilized link with no stated observation duration or
+drift timescale — too thin for Q7. arXiv 2611.36053 ("Violation of Bell
+Inequality with Time-Energy Entangled Photons over a 10.2 km Free-Space
+Link") maintains phase stability "throughout the measurement" with no
+stated duration or autocorrelation data — a Bell-test foil, too thin for
+Q7. arXiv 2611.30150 ("500 Hz atom-atom entanglement distribution over
+metropolitan-scale fibers," 2026-11-23, just outside this window but
+checked since it surfaced in the same searches) reports a matter-matter
+entanglement rate over 20 km with no latency distribution, holding-time, or
+memory-wear data — not a hit as abstracted. arXiv 2611.34759 ("Minimizing
+Optical Circuit Reconfigurations for Concurrent Collectives," cs.NI) is a
+classical datacenter optical-circuit-switch scheduling algorithm for ML
+collective communication with no quantum content — a component-technology
+foil for Q1, the same shape as the already-rejected arXiv 2609.09400
+(QPS-ToR). Targeted keyword searches for repeated-QND-readout wear,
+heralding-failure retry cost, and fidelity-calibration drift returned
+nothing new inside the window.*
+
 ---
 
 *Debts raised by a first-hand read, not by a sweep (2026-09-18). While

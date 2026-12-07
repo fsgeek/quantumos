@@ -930,6 +930,158 @@ entry — see note.*
 
 ## Open (UNREAD)
 
+### arXiv 2611.41826 — A quantum store-and-forward switch achieving order-of-magnitude throughput gains from combining logical ebits on cavity-coupled neutral-atom arrays
+*Yang, Tiwari, Oberoi, Ghoshal, Brüggenjürgen, Korsch, Meeuw, Bernien, Chong. Submitted 2026-11-30.*
+- **status:** UNREAD
+- **touches:** fence — and possibly Q5
+- **would change:** The fence excludes work unless it occupies the full form
+  of perishable good + custody + admission, not a component of it. This
+  paper's "store-and-forward switch" pools logical ebits from connected
+  nodes, holds them pending code-switching, and performs error-correction
+  and swapping "in batch," on a single device that does "storage,
+  computation and entanglement generation" together — explicit storage plus
+  batching is a custody-shaped claim. Code selection is made "per link and
+  traffic class," which is admission-shaped. If the full paper's
+  traffic-class differentiation is genuine contention arbitration among
+  competing users/flows for the pooled, held resource — not a static
+  per-class code assignment applied independently to each flow in
+  isolation — this would be a strong fence candidate, comparable to
+  Mai/La/Battou's holding-time queue (2611.06823, already queued) and the
+  purification scheduler (2610.26900, already queued), and the "unoccupied"
+  conclusion would need re-examining. As abstracted, the headline numbers
+  (25.8x–58.3x capacity gains) are reported as aggregate network-capacity
+  multipliers over Abilene-backbone simulation runs, which reads like a
+  multiplexing/capacity result rather than a described admission policy —
+  that framing distinction is exactly what the full read must settle.
+  *Possibly* Q5: a single device doing storage, computation and generation
+  together could bear on links-per-module, but the abstract states no
+  simultaneous-link count for one device, so this is inference.
+- **mapping note:** this is a design-plus-simulation paper (a "logical
+  network simulator" evaluated on real and synthetic traces), not a
+  hardware characterization — Q1 and Q6's hardware thresholds are not
+  addressed in the abstract. Whoever pays this debt should check whether
+  "traffic class" differentiation is actual competing-request arbitration
+  before trusting the fence mapping.
+- **backlog note:** submitted 2026-11-30T18:29:17Z — inside PR #15's stated
+  window (2026-11-24 through 2026-11-30) but absent from that PR's
+  checked/rejected candidate list, likely posted too late in the day for
+  that run to see. Caught by this sweep rather than left stranded.
+
+### arXiv 2612.00714 — Freeriding on Entanglement Distillation to Achieve Quantum Network Tomography
+*Wang, Wang, Liu, Lui. Submitted 2026-12-01.*
+- **status:** UNREAD
+- **touches:** Q2
+- **would change:** Q2's second admission rule asks how the runtime can know
+  a calibration quantity, and at what cost — the only number in this queue
+  so far is 2608.09364's finding that per-link parameter recovery from
+  end-to-end probes costs super-exponentially more samples with network
+  depth. This paper's entire claim runs the other way: that quantum network
+  tomography can be obtained "for free" by reusing the measurement
+  statistics a double-selection distillation protocol already collects,
+  rather than running tomography as a separate task, with two estimators
+  (JCE, MCE) that recover per-link Pauli-channel parameters from
+  distillation byproducts alone. If the full paper's claim holds beyond the
+  three-link star topology evaluated in Qiskit simulation, it would
+  substantially lower Q2's epistemic-admission-cost estimate for any network
+  that is already distilling, which could flip the "is a
+  calibration-uncertainty field affordable to carry" threshold in the
+  opposite direction from 2608.09364; if the estimators' accuracy only holds
+  under the idealized Pauli-channel/simulation assumptions and degrades off
+  them, 2608.09364's cost law stands as the operative one and this paper
+  adds nothing to Q2's threshold.
+- **mapping note:** a Qiskit-simulation paper on a three-link star with
+  unknown Pauli channels, not a hardware measurement; the "free" claim is
+  conditional on distillation already running, and the paper's own
+  extension to "more general network topologies" is noted as a
+  demonstration, not a general proof. Whoever pays this debt should check
+  whether the zero-marginal-cost claim survives a non-idealized noise model
+  and larger topologies before reading it against 2608.09364.
+
+### arXiv 2611.38880 — The QLASH — Should I Stay or Should I Grow? Syndrome-Adaptive Logical Bell-Pair Preparation
+*Yun, Poster, Sethi, Baker. Submitted 2026-11-28.*
+- **status:** UNREAD
+- **touches:** possibly Q4
+- **would change:** Q4 asks, for a failed generation/heralding attempt,
+  whether a resource is destroyed and how retry-in-place compares in cost to
+  discard-and-reacquire — a tradeoff our simulator currently invents rather
+  than measures. This paper's QLASH policy makes exactly this decision for
+  Logical Bell Pairs built from repeat-until-success Physical Bell Pair
+  generation: after each syndrome-measurement round it chooses to remeasure
+  (retry in place), grow, discard, or deliver, based on a decoding-confidence
+  signal, reporting that smarter retry/discard choices cut Physical-Bell-Pair
+  consumption 18.8-25.2% and spacetime cost 19.6-68.9% versus a fixed-rounds
+  baseline at the same infidelity target. If the full paper's
+  remeasure-vs-discard cost tradeoff generalizes from its compiler/
+  fault-tolerance spacetime framing to the real-time, cross-node
+  heralding-attempt cost Q4 asks about, it would be the first paper in this
+  queue to quantify the economic value of a retry-vs-discard policy choice
+  rather than merely assuming one. The gap to check on the full read:
+  "spacetime" here is a fault-tolerant-computation resource unit inside one
+  distributed-QC fabric, not wall-clock time on a photonic switch fabric, so
+  the mapping to Q4's cycle-time threshold is an analogy pending
+  confirmation that the underlying retry mechanism (repeat-until-success
+  entanglement generation) is the same kind of attempt Q4 means.
+- **mapping note:** domain is distributed quantum computing (logical Bell
+  pairs for remote gates between compute nodes), not long-haul
+  photonic-switch-fabric networking — the retry/discard mechanism is
+  analogous to Q4's ask, not a verbatim hit, so marked possible only. No
+  fence or other Q mapping: a simulation/compiler paper with no custody or
+  admission content beyond the single preparing node.
+
+---
+
+*Sweep of 2026-12-07. **Window:** submissions/revisions 2026-11-30 through
+2026-12-07, continuing from PR #15's stated window end (2026-11-30). Weekly
+sweeps have continued firing on schedule in the interim, but their PRs —
+#7 through #15, covering 2026-09-21 through 2026-11-30 — remain open and
+unmerged on GitHub; none of their windows or entries are re-litigated here.
+Every arXiv id queued or rejected across PRs #7-#15 was reviewed from their
+branch diffs before this sweep ran, to avoid duplication; none overlap the
+three entries above. **Backlog catches:** two papers submitted late in the
+day on 2026-11-30 fall inside PR #15's own stated window but are absent from
+its checked/rejected list — arXiv 2611.41826 (queued above, fence) and
+arXiv 2611.40759 (rejected below) — both caught here rather than left
+stranded, per the protocol's spirit of recovering reading debt rather than
+dropping it for being chronologically inconvenient. **Access:**
+`export.arxiv.org`'s Atom API and `arxiv.org/abs/<id>` pages both worked
+reliably via direct fetch for the whole sweep; the query table was run
+against quant-ph (primary), cs.NI, cs.OS, cs.DC and physics.optics
+(secondary) using per-question keyword AND-queries rather than an
+unfiltered category listing, per the protocol's warning that topic sweeps
+"return everything and settle nothing." **Candidates checked and rejected as
+non-hits:** arXiv 2611.40759 ("Realization of Quantum Switch with
+Superconducting Qubits") is the entanglement-vocabulary trap's sibling for
+hardware terms — its "quantum switch" is the indefinite-causal-order
+channel-superposition primitive (a logical-qubit encoding over a
+vacuum-extended two-qubit space), not a physical switch fabric; excluded on
+the same principle as the already-rejected arXiv 2608.20443. arXiv
+2612.05466 ("Transfer-Printed Photonic MEMS Switch Based on Multimode
+Interference") reports extinction ratio on two fabricated devices and
+discusses stiction/mechanical-damage failure modes in passing, but states no
+actuation-rate, duty-cycle, or reconfiguration-latency distribution — too
+thin for Q1 or Q6. arXiv 2611.40456 ("Efficient integrated quantum memory
+based on a waveguide cavity") reports a single store-and-retrieve
+efficiency/fidelity measurement (90.2%/99.3%), not repeated-readout
+degradation — does not answer Q3. arXiv 2612.07463 ("Certifying Quantum
+Storage in a Target Mode under Imperfect Locality") is a single-read
+certification protocol for whether a storage mode is quantum, not a
+measurement of repeated-readout wear — too thin for Q3. arXiv 2612.00700
+("QPUTwin") is calibration-faithful digital-twin infrastructure for shared
+QPU compute-job scheduling and queueing — a resource-management vocabulary
+neighbor, but for compute jobs, not networked entanglement; outside the
+domain Q1-Q7 and the fence address. arXiv 2611.38674 ("Fundamental limits of
+multipartite entanglement and common key distribution in quantum networks")
+is an asymptotic capacity/distillation-rate bound, not an instantaneous
+cross-sectional measurement — does not answer Q2. arXiv 2612.01536 ("The
+Tuning Budget of Light") derives a fundamental loss-normalized bound on
+tunable passive linear optics in general; despite the title, it names no
+networked switch or quantum-network content — excluded from Q6. arXiv
+2612.05013 ("Heralded Dual-Rail Hybrid DV-CV Entanglement and Teleportation")
+reports a single-shot heralding scheme with no failure-cost or blocking
+data — does not answer Q4. No candidate this window addressed Q1, Q3, Q6 or
+Q7 directly; the strongest evidence found was for the fence (2611.41826) and
+Q2 (2612.00714).*
+
 ---
 
 *Debts raised by a first-hand read, not by a sweep (2026-09-18). While

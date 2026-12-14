@@ -930,6 +930,98 @@ entry — see note.*
 
 ## Open (UNREAD)
 
+### arXiv 2612.13883 — To Probe or To Serve: Online Monitoring-Service Control in Quantum Networks
+*Shen, Zhong. Submitted 2026-12-08.*
+- **status:** UNREAD
+- **touches:** Q2, Q7 — and possibly fence
+- **would change:** Q2's epistemic-admission-cost ask (how can the runtime
+  know a calibration quantity, and at what cost) has one number in the queue
+  so far — 2608.09364's super-exponential sample-complexity-with-depth law.
+  This paper's structural claim is sharper: probing (measuring fidelity) and
+  serving (consuming the pair) draw on the *same* decaying stock, because a
+  fidelity read destroys the pair being priced, with a derived scaling law
+  for the optimal probing rate under drift and a "never-probe" regime. If
+  that structural coupling holds off-simulation, it gives Q2 a second,
+  competing cost model that may disagree with 2608.09364 on when a
+  calibration-uncertainty field is affordable to carry at all. For Q7: the
+  derived "drift speed limit" and optimal-probing-interval result approaches
+  the persistence-vs-lead-time threshold from the controller-design side
+  rather than the measurement side; if the implied drift autocorrelation
+  time is short relative to our modeled OS decision lead times, it
+  strengthens the "chasing a ghost" pole (opposite of 2609.11359's
+  hours-scale buried-fibre finding); if long, it is another "not a ghost"
+  data point.
+- **mapping note:** possibly fence — "probing vs. serving" arbitration under
+  contention, with a described "reserve-and-trigger" heuristic, sounds
+  custody-and-admission-shaped, but the abstract does not state whether the
+  modeled contention is among multiple competing *consumer* requests or just
+  one consumer's own probe-or-serve choice; that distinction decides whether
+  this occupies the fence's admission leg at all, and is marked possible
+  pending the full read. Unusually, the paper carries no quant-ph category
+  (cs.CE only, cross-listed nowhere) despite abstract content (entangled
+  pairs, fidelity) squarely in-domain — worth checking on the full read
+  whether this is a physical quantum-network model or an abstract
+  queueing-theory treatment borrowing quantum vocabulary. Whoever pays this
+  debt should check Q2 first.
+
+### arXiv 2612.14286 — Machine-learning-enabled predictive polarization channel stabilization in fiber-optic quantum networks
+*Steele, Humberd, Drashni, Ul Haq, Deitch, Reising, Li. Submitted 2026-12-09.*
+- **status:** UNREAD
+- **touches:** Q7 — and possibly Q1
+- **would change:** Q7 asks how long comparative/calibrated link quality
+  stays valid at OS-actionable lead times; the queue currently has two
+  measured poles (buried metro ≈ hours, 2609.11359; aerial ≈ seconds,
+  2608.07163). This paper reports a predictive (not reactive) LSTM
+  polarization controller on four deployed fibre channels, including
+  metro-scale links, holding ~0.99 average BB84-state fidelity over 500 ms
+  prediction horizons, with high-fidelity control windows on the order of
+  75-224 ms after correction latency. If that figure reflects an intrinsic
+  drift timescale rather than a conservative design margin, it adds a
+  third, much faster pole to the persistence curve than either existing
+  entry — close enough to plausible OS decision lead times to be the most
+  marginal case yet for whether comparative routing is "chasing a ghost."
+- **mapping note:** possibly Q1 — correction here is continuous, predictive
+  electronic polarization control at 1 kHz, not a discrete switch-fabric
+  reconfiguration event, so a Q1 reading (reconfiguration cadence) is thin
+  and should be checked, not assumed, on the full read. No Q6 mapping: the
+  abstract states no duty-cycle, budget, or rationing figure for the
+  controller — correction reads as continuous rather than scheduled, so
+  this entry is not padded with an inferential Q6 claim.
+
+*Sweep of 2026-12-14 (this run). **Window:** submissions/revisions
+2026-12-07 through 2026-12-14, continuing from PR #16's stated window end
+(2026-12-07). **Backlog note:** weekly sweeps have continued firing on
+schedule in the interim, but PRs #7 through #16 — covering 2026-09-21
+through 2026-12-07 — remain open and unmerged on GitHub (ten sweeps, none
+chained to each other; each branches independently from whatever commit was
+then at the tip of main, per `git merge-base` checks against each branch).
+Every arXiv id queued or rejected across PRs #7-#16 was reviewed from their
+branch diffs before this sweep ran, to avoid duplication; none overlap the
+two entries above. This backlog is a repository-hygiene problem beyond this
+sweep's scope (merge conflicts likely, since several branches insert text
+at the same anchor point) and is reported to the user rather than resolved
+here. **Access:** `arxiv.org/search` worked but hit frequent HTTP 429s and
+timeouts this run — tighter rate limiting than prior sweeps describe.
+Coverage is uneven as a result: a broad `quantum+network` date-sorted scan
+(~87 entries, 7-11 Dec 2026, titles only) plus several targeted per-question
+phrase queries covered the fence/Q2/Q7/Q5 query families; targeted Q3
+(repeated QND-readout wear) and Q4 (heralding-failure cost) queries returned
+either nothing or repeated fetch failures and were not completed this run —
+flagged as an open gap, not treated as "checked, nothing found." Q1 and Q6
+phrasing queries were likewise incomplete. **Candidates checked and
+rejected as non-hits:** arXiv 2611.32484 ("Quantum Switches Under
+Congestion...") surfaced with a 10 Dec 2026 revision but is already queued
+(PR #15, 2026-11-30 sweep); not re-flagged. arXiv 2612.13920 ("Programmable
+multiports from fractional revival on spin junctions") proposes a
+closed-form, deterministically-switched multiport from spin-chain fractional
+revival — a device/physics proposal with no network, scheduling, custody, or
+admission context, the same component-technology-foil shape as prior
+rejected source/readout proposals; too thin for Q1 or Q5. arXiv 2610.26034
+("A Dual-Uplink Dual-Satellite Architecture for Entanglement Distribution",
+v2 revision 8 Dec 2026) is a channel-budget/geometry comparison of single-
+vs. dual-satellite uplink architectures with no decay-with-age custody or
+scheduling/admission content — an architecture-comparison foil, not a hit.*
+
 ---
 
 *Debts raised by a first-hand read, not by a sweep (2026-09-18). While
